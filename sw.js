@@ -1,6 +1,6 @@
 // 화면을 기기에 남겨 두고 바로 엽니다. 파일이 바뀌면 build.py가 BOX 번호를 바꿉니다.
 // 같은 도메인의 다른 앱과 섞이지 않게 이름이 gyesugi- 로 시작하는 것만 만들고 지웁니다.
-const BOX = 'gyesugi-81ffe69b8e', FILES = ['./', 'manifest.webmanifest', 'count-192.png'];
+const BOX = 'gyesugi-f086ea2a5f', FILES = ['./', 'manifest.webmanifest', 'church-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(BOX).then(b => b.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('gyesugi-') && n !== BOX).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
